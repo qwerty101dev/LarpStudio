@@ -1,6 +1,6 @@
 # Larp Studio
 
-Простая программа для Windows, которая замедляет и ускоряет музыку, усиливает бас и конвертирует аудио в MP3. Работает без интернета, оформление в чёрно-белом стиле Material Design с плавными анимациями.
+Простая программа для Windows, которая замедляет и ускоряет музыку, усиливает бас, конвертирует аудио в MP3 и редактирует теги и обложки. Работает без интернета, оформление в чёрно-белом стиле Material Design с плавными анимациями.
 
 ![Larp Studio](docs/screenshot.png)
 
@@ -11,6 +11,7 @@
 - **Прослушивание до сохранения.** Есть перемотка и кнопка сброса.
 - **Сохранение в MP3 или WAV.** К имени файла добавляется «Edited Larp Studio», чтобы не затереть оригинал.
 - **Конвертер в MP3** на отдельной вкладке: 128, 192, 256 или 320 kbps.
+- **Редактор тегов** на отдельной вкладке: название, исполнитель, альбом, исполнитель альбома, год, номер трека, жанр и обложка. Обложку можно заменить или удалить.
 - **Много форматов на входе:** MP3, WAV, OGG, FLAC, M4A, AAC, WMA, OPUS, AIFF, WEBM, MP4.
 - **Перетаскивание файлов** прямо в окно программы.
 
@@ -31,12 +32,16 @@ Windows может показать предупреждение SmartScreen, п
 
 Для простой конвертации откройте вкладку **MP3 Converter**, выберите файл и качество.
 
+Чтобы изменить теги, откройте вкладку **Tag Editor** и выберите файл кнопкой **Open File** или перетащите его в окно. Поправьте поля, при желании нажмите **Change Cover** или **Remove Cover** и сохраните кнопкой **Save Tags**.
+
+Теги записываются прямо в исходный файл, а не в копию. Редактор тегов работает с MP3, WAV, AIFF, FLAC, OGG, OPUS, M4A и MP4. Для AAC, WMA и WEBM сначала сконвертируйте файл в MP3 на вкладке **MP3 Converter**.
+
 ## Запуск из исходников
 
 Нужен 64-битный Python 3.12 или 3.13.
 
 ```
-pip install PySide6 numpy scipy miniaudio sounddevice lameenc imageio-ffmpeg
+pip install PySide6 numpy scipy miniaudio sounddevice lameenc imageio-ffmpeg mutagen
 python main.py
 ```
 
@@ -54,6 +59,8 @@ build_all.bat
 
 Скрипт поставит библиотеки, соберёт программу через PyInstaller и сделает установщик в папке `installer`. Если нужна только программа без установщика, запустите `build.bat`: результат окажется в `dist\Larp Studio\`.
 
+Если в скриптах сборки список библиотек написан вручную, добавьте в него `mutagen`.
+
 ## Автор
 
-[qwerty101dev](https://github.com/qwerty101dev) · [Trashbox](https://trashbox.ru/users/qwerty101dev/) · [4PDA](https://4pda.to/forum/index.php?showuser=12677480)
+[qwerty101dev](https://github.com/qwerty101dev) · [Trashbox](https://trashbox.ru/users/qwerty101dev/) · [4PDA](https://4pda.to/forum/index.php?showuser=12677480) · [Telegram](https://t.me/qwerty101dev)
